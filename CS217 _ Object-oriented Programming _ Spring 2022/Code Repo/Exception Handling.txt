@@ -1,0 +1,52 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <exception>
+using namespace std;
+
+class MyException : public exception
+{
+	string error_msg;
+public:
+	MyException(string msg)
+	{
+		error_msg = msg;
+	}
+	void Show_My_Error()
+	{
+		cout << error_msg;
+	}
+	const char* what() throw()
+	{
+
+	}
+};
+
+
+int main()
+{
+
+
+	int arr[] = { 1, 2, 3 };
+	try
+	{
+		int index;
+		cin >> index;
+		if (index < 0 || index > 3)
+			throw MyException("My custom exception");
+
+		cout << arr[index];
+	}
+	catch (MyException & e)
+	{
+		e.Show_My_Error();
+	}
+	catch (...) // universal
+	{
+		cout << "In universal catch block" << endl;
+	}
+
+
+	cout << "This is valid code";
+	
+}
